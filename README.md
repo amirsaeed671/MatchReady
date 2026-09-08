@@ -1,4 +1,4 @@
-# Drill Lab
+# MatchReady
 
 A 2D interactive soccer drill builder. Place players, cones, goals and zones on a
 floodlit pitch, draw passes / runs / dribbles / shots as paths, play the drill back

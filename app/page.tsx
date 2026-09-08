@@ -110,7 +110,7 @@ export default function Home() {
             Made with <span className="foot-heart" aria-label="love">♥</span> by Amir Ali
           </span>
           <span className="foot-note">
-            Drill Lab is local-first — your drills stay in your browser.
+            MatchReady is local-first — your drills stay in your browser.
           </span>
         </div>
         <nav className="foot-links" aria-label="Creator links">

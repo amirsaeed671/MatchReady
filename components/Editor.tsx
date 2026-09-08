@@ -175,7 +175,7 @@ export function Editor({
     <div className="editor">
       <header className="topbar">
         <a className="brand" href="/" title="Back to library">
-          ◆ Drill Lab
+          ◆ MatchReady
         </a>
         <input
           className="name-input"

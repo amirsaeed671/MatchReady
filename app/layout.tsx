@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Drill Lab",
+  title: "MatchReady",
   description: "Design, animate and share soccer drills on an interactive 2D pitch.",
 };
 

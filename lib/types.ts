@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Drill Lab data model (implementation plan §2)
+// MatchReady data model (implementation plan §2)
 //
 // Logical pitch space is 1050 x 680 (105m x 68m, x10). Every entity coordinate
 // lives in this space; the Konva stage scales to fit its container.
