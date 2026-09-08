@@ -53,6 +53,7 @@ export function PitchStage({ stageRef }: { stageRef: React.RefObject<Konva.Stage
   const activeStepId = useEditor((s) => s.activeStepId);
   const draft = useEditor((s) => s.draft);
   const playing = useEditor((s) => s.playing);
+  const hideMovementLines = useEditor((s) => s.hideMovementLines);
 
   // Responsive sizing.
   useEffect(() => {
@@ -159,6 +160,7 @@ export function PitchStage({ stageRef }: { stageRef: React.RefObject<Konva.Stage
               activeStepId={activeStepId}
               draft={draft}
               playing={playing}
+              hideMovementLines={hideMovementLines}
             />
             {drill.entities.map((entity) => (
               <EntityShape

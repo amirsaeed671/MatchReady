@@ -29,7 +29,8 @@ function applyPositions(stage: Konva.Stage, compiled: ReturnType<typeof compileD
 export async function exportGif(
   stage: Konva.Stage,
   drill: Drill,
-  onProgress?: (done: number, total: number) => void
+  onProgress?: (done: number, total: number) => void,
+  hideMovementLines = false
 ): Promise<number> {
   const compiled = compileDrill(drill);
   const total = Math.max(1, Math.round(compiled.duration * FPS));
@@ -41,6 +42,19 @@ export async function exportGif(
       if (e.data?.type === "done") resolve(e.data.buffer as ArrayBuffer);
     };
   });
+
+  // The paths still drive positionsAt; only their rendered Konva group is
+  // hidden from captured frames. Preserve visibility so the editing view is
+  // restored even if encoding fails.
+  const movementLayers = stage.find(".movement-lines");
+  const originalVisibility = movementLayers.map((node) => ({
+    node,
+    visible: node.visible(),
+  }));
+  if (hideMovementLines) {
+    movementLayers.forEach((node) => node.visible(false));
+    stage.batchDraw();
+  }
 
   try {
     // Probe frame 0 to lock dimensions.
@@ -72,9 +86,6 @@ export async function exportGif(
     worker.postMessage({ type: "finish" });
     const gifBuffer = await done;
 
-    // Restore base positions on the live stage.
-    applyPositions(stage, compiled, 0);
-
     const blob = new Blob([gifBuffer], { type: "image/gif" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -87,5 +98,7 @@ export async function exportGif(
     return blob.size;
   } finally {
     worker.terminate();
+    originalVisibility.forEach(({ node, visible }) => node.visible(visible));
+    applyPositions(stage, compiled, 0);
   }
 }

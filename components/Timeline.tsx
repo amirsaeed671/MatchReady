@@ -26,12 +26,14 @@ export function Timeline({ play, stop, seek, duration }: Props) {
   const activeStepId = useEditor((s) => s.activeStepId);
   const playing = useEditor((s) => s.playing);
   const playhead = useEditor((s) => s.playhead);
+  const hideMovementLines = useEditor((s) => s.hideMovementLines);
 
   const setActiveStep = useEditor((s) => s.setActiveStep);
   const addStep = useEditor((s) => s.addStep);
   const removeStep = useEditor((s) => s.removeStep);
   const updateAction = useEditor((s) => s.updateAction);
   const removeAction = useEditor((s) => s.removeAction);
+  const setHideMovementLines = useEditor((s) => s.setHideMovementLines);
 
   return (
     <aside className="timeline">
@@ -57,6 +59,14 @@ export function Timeline({ play, stop, seek, duration }: Props) {
           disabled={duration <= 0}
           aria-label="Scrub timeline"
         />
+        <label className="playback-option">
+          <input
+            type="checkbox"
+            checked={hideMovementLines}
+            onChange={(e) => setHideMovementLines(e.target.checked)}
+          />
+          <span>Hide lines in playback &amp; export</span>
+        </label>
       </div>
 
       <div className="steps">

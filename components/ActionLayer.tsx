@@ -4,7 +4,7 @@
 // Placed inside the content group, behind entities.
 
 import { Fragment } from "react";
-import { Circle, Line } from "react-konva";
+import { Circle, Group, Line } from "react-konva";
 import { arrowheadPoints, buildActionGeometry } from "@/lib/notation";
 import type { Action, ActionType, Point, Step } from "@/lib/types";
 import type { Draft } from "@/lib/store";
@@ -56,25 +56,31 @@ export function ActionLayer({
   activeStepId,
   draft,
   playing,
+  hideMovementLines,
 }: {
   steps: Step[];
   activeStepId: string;
   draft: Draft | null;
   playing: boolean;
+  hideMovementLines: boolean;
 }) {
   return (
     <>
-      {steps.map((step) => (
-        <Fragment key={step.id}>
-          {step.actions.map((action) => (
-            <ActionLine
-              key={action.id}
-              action={action}
-              opacity={playing || step.id === activeStepId ? 1 : 0.55}
-            />
+      {(!playing || !hideMovementLines) && (
+        <Group name="movement-lines">
+          {steps.map((step) => (
+            <Fragment key={step.id}>
+              {step.actions.map((action) => (
+                <ActionLine
+                  key={action.id}
+                  action={action}
+                  opacity={playing || step.id === activeStepId ? 1 : 0.55}
+                />
+              ))}
+            </Fragment>
           ))}
-        </Fragment>
-      ))}
+        </Group>
+      )}
 
       {draft && !playing && <DraftView draft={draft} />}
     </>

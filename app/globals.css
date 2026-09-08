@@ -329,6 +329,23 @@ kbd {
   width: 100%;
   accent-color: var(--accent);
 }
+.playback-option {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.playback-option input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.playback-option:has(input:checked) {
+  color: var(--text);
+}
 
 .steps {
   flex: 1;
@@ -595,6 +612,52 @@ a.card:hover {
   border-top: 1px solid var(--border);
   color: var(--text-dim);
   font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.foot-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text);
+  font-weight: 600;
+}
+.foot-note {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 400;
+}
+.foot-heart {
+  color: var(--danger);
+  display: inline-block;
+  margin: 0 2px;
+}
+.foot-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.foot-links a:hover {
+  color: var(--accent);
+  background: var(--panel);
+  border-color: var(--border);
+}
+.foot-links svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 @media (max-width: 760px) {
@@ -607,5 +670,10 @@ a.card:hover {
   }
   .hero-inner h1 {
     font-size: 34px;
+  }
+  .foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
   }
 }

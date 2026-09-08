@@ -75,6 +75,8 @@ interface EditorState {
   draft: Draft | null;
   playing: boolean;
   playhead: number;
+  /** Hide coaching paths during playback and GIF export (editing stays unchanged). */
+  hideMovementLines: boolean;
   /** DB id under which this drill is saved (null = never saved). */
   savedId: string | null;
 
@@ -84,6 +86,7 @@ interface EditorState {
   setActiveStep: (id: string) => void;
   setPlaying: (playing: boolean) => void;
   setPlayhead: (t: number) => void;
+  setHideMovementLines: (hide: boolean) => void;
 
   // --- document mutations (tracked) ---
   setName: (name: string) => void;
@@ -130,6 +133,7 @@ export const useEditor = create<EditorState>()(
       draft: null,
       playing: false,
       playhead: 0,
+      hideMovementLines: true,
       savedId: null,
 
       setTool: (tool) => set({ tool, draft: null, selectedId: null }),
@@ -137,6 +141,7 @@ export const useEditor = create<EditorState>()(
       setActiveStep: (id) => set({ activeStepId: id }),
       setPlaying: (playing) => set({ playing }),
       setPlayhead: (t) => set({ playhead: t }),
+      setHideMovementLines: (hideMovementLines) => set({ hideMovementLines }),
 
       setName: (name) => set((s) => ({ drill: touch({ ...s.drill, name }) })),
 

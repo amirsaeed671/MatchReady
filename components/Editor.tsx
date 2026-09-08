@@ -158,8 +158,11 @@ export function Editor({
     useEditor.getState().select(null);
     setExportProg({ done: 0, total: 0 });
     try {
-      await exportGif(stage, useEditor.getState().drill, (done, total) =>
-        setExportProg({ done, total })
+      await exportGif(
+        stage,
+        useEditor.getState().drill,
+        (done, total) => setExportProg({ done, total }),
+        useEditor.getState().hideMovementLines
       );
     } finally {
       setExportProg(null);
