@@ -21,6 +21,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # production build
 npm run typecheck  # tsc --noEmit
+npm test           # vitest unit tests (lib/)
 npm run validate   # headless engine invariants + a real GIF encode (no browser)
 ```
 
@@ -49,3 +50,5 @@ time to entity positions. Both the live rAF player and the GIF exporter call
 | `lib/templates.ts` | The four built-in drills |
 | `components/` | Konva stage, entities, timeline, GIF export |
 | `scripts/validate.ts` | Headless engine regression guard |
+| `tests/` | Vitest unit tests for geometry, playback, notation, store, templates |
+| `.github/workflows/ci.yml` | CI: typecheck, tests, engine validation, build |
